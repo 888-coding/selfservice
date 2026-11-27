@@ -119,6 +119,13 @@ def telaRelatorioMensal():
     os.system("clear")
     print("Relatorio Mensal")
     print("----------------")
-    print("Digite o ano : ")
-    print("Digite o mes : ")
+    mes = input("Digite o mes : ")
+    ano = input("Digite o ano : ")
+    # Chamar funcção de procurar dados
+    dados = None 
+
+    if dados:
+        pass
+    else:
+        print("Não foi encontrado nada")
     input("Digite algo para continuar ..")

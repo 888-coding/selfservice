@@ -41,3 +41,17 @@ def serviceRelatorioVendasDiario(data_escolhida):
             return listaDados
     finally:
         con.close()
+
+def serviceRelatorioVendasMensal(dados):
+
+    # Lista de "dados" : 
+    # indice "0": mes 
+    # indice "1": ano
+
+    dados = dados
+    mes = dados[0]
+    ano = dados[1]
+
+    con = connection()
+    
+    pass

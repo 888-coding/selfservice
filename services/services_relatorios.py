@@ -53,5 +53,15 @@ def serviceRelatorioVendasMensal(dados):
     ano = dados[1]
 
     con = connection()
-    
+
+    try:
+        with con :
+            try:
+                cur = con.cursor()
+                # Procedimento para consulta por mes
+                #AQUI
+            finally:
+                cur.close()
+    finally:
+        con.close()    
     pass

@@ -102,6 +102,7 @@ def serviceRelatorioVendasMensal(dados):
                     listaDados.append(venda)
             finally:
                 cur.close()
+            return listaDados
     finally:
         con.close()    
     pass

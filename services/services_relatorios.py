@@ -50,15 +50,20 @@ def serviceRelatorioVendasMensal(dados):
 
     dados = dados
     mesInicial = int(dados[0])
-    anoInicial = dados[1]
+    anoInicial = int(dados[1])
 
     
     # Checagem de data quando for '12'
-    dataInicial = anoInicial + "-" + mesInicial + "-01"
+    dataInicial = f"{anoInicial}-{mesInicial}:.2f-01"
+
     if mesInicial > 11 : 
         mesFinal = "01"
-        anoFinal = f"{int(anoInicial) + 1}"
-    dataFinal = anoFinal + "-" + mesFinal + "-" + "01"
+        anoFinal = anoInicial + 1
+    else:
+        mesFinal = mesInicial + 1
+        anoFinal = anoInicial
+    
+    dataFinal = f"{anoFinal}-{mesFinal}:.2f-01"
 
     con = connection()
 

@@ -49,8 +49,16 @@ def serviceRelatorioVendasMensal(dados):
     # indice "1": ano
 
     dados = dados
-    mes = dados[0]
-    ano = dados[1]
+    mesInicial = int(dados[0])
+    anoInicial = dados[1]
+
+    
+    # Checagem de data quando for '12'
+    dataInicial = anoInicial + "-" + mesInicial + "-01"
+    if mesInicial > 11 : 
+        mesFinal = "01"
+        anoFinal = f"{int(anoInicial) + 1}"
+    dataFinal = anoFinal + "-" + mesFinal + "-" + "01"
 
     con = connection()
 
@@ -59,7 +67,34 @@ def serviceRelatorioVendasMensal(dados):
             try:
                 cur = con.cursor()
                 # Procedimento para consulta por mes
-                #AQUI
+                listaDados = []
+                script = "SELECT id, discount, totalValue FROM selling WHERE sellingDate >= ? AND sellingDate < ?"
+                cur.execute(script, (dataInicial,dataFinal, ) )
+                dados = cur.fetchall()
+                for dado in dados :
+                    # Dicionario venda
+                    # ----------------
+                    venda = {"idSelling": dado[0],
+                             "discount":dado[1],
+                             "totalValue":dado[2],
+                             "detalhe":[]}
+
+                    # Dicionario venda > Incluir os detalhes
+                    # --------------------------------------
+                    idSelling = dado[0] 
+                    script = "SELECT id, productId, productCode, productName, productPrice, productQuantity FROM sellingDetails WHERE sellingId = ?"
+                    cur.execute(script, (idSelling,) )
+                    produtos = cur.fetchall()
+                    for produto in produtos :
+                        venda["detalhe"].append({
+                            "productId": produto[1],
+                            "productCode" : produto[2],
+                            "productName" : produto[3],
+                            "productPrize": produto[4],
+                            "productQuantity": produto[5]
+                        })
+                    # Incluindo dicionario para lista (cada venda)
+                    listaDados.append(venda)
             finally:
                 cur.close()
     finally:

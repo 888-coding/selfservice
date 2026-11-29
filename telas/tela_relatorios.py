@@ -1,6 +1,7 @@
 import os, time
 from datetime import date
 from services.services_relatorios import serviceRelatorioVendasDiario
+from services.services_relatorios import serviceRelatorioVendasMensal
 from rich import print as rprint
 from rich.console import Console
 from rich.table import Table
@@ -121,11 +122,16 @@ def telaRelatorioMensal():
     print("----------------")
     mes = input("Digite o mes : ")
     ano = input("Digite o ano : ")
+    # Criando lista 
+    listaDados = []
+    listaDados.append(mes)
+    listaDados.append(ano)
     # Chamar funcção de procurar dados
-    dados = None 
+    dados = serviceRelatorioVendasMensal(listaDados)
 
     if dados:
-        pass
+        print("Dados recebidos")
+        print(dados)
     else:
         print("Não foi encontrado nada")
     input("Digite algo para continuar ..")

@@ -120,7 +120,7 @@ def telaRelatorioMensal():
     os.system("clear")
     print("Relatorio Mensal")
     print("----------------")
-    mes = input("Digite o mes : ")
+    mes = input("Digite o mes : ").zfill(2)
     ano = input("Digite o ano : ")
     # Criando lista 
     listaDados = []

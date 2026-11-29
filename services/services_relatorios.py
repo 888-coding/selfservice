@@ -49,22 +49,25 @@ def serviceRelatorioVendasMensal(dados):
     # indice "1": ano
 
     dados = dados
-    mesInicial = int(dados[0])
-    anoInicial = int(dados[1])
+    mesInicial = dados[0]
+    anoInicial = dados[1]
 
     
     # Checagem de data quando for '12'
-    dataInicial = f"{anoInicial}-{mesInicial}:.2f-01"
+    dataInicial = anoInicial + "-" + mesInicial + "-" + "01"
 
-    if mesInicial > 11 : 
+    if int(mesInicial) > 11 : 
         mesFinal = "01"
-        anoFinal = anoInicial + 1
+        anoFinal = str(int(anoInicial) + 1)
     else:
-        mesFinal = mesInicial + 1
+        mesFinal = int(mesInicial) + 1
+        string_mesFinal = str(mesFinal).zfill(2)
         anoFinal = anoInicial
     
-    dataFinal = f"{anoFinal}-{mesFinal}:.2f-01"
-
+    dataFinal = f"{anoFinal}-{string_mesFinal}-01"
+    print(dataInicial)
+    print(dataFinal)
+    input("continuar o debug ...")
     con = connection()
 
     try:

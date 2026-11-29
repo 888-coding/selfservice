@@ -65,9 +65,7 @@ def serviceRelatorioVendasMensal(dados):
         anoFinal = anoInicial
     
     dataFinal = f"{anoFinal}-{string_mesFinal}-01"
-    print(dataInicial)
-    print(dataFinal)
-    input("continuar o debug ...")
+    
     con = connection()
 
     try:

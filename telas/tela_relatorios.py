@@ -128,9 +128,14 @@ def telaRelatorioMensal():
     listaDados.append(ano)
     # Chamar funcção de procurar dados
     dados = serviceRelatorioVendasMensal(listaDados)
+    console = Console()
+    table = Table()
 
     if dados:
         print("Dados recebidos")
+        for dado in dados:
+            console.print(dado, style="bold green")
+
         print(dados)
     else:
         print("Não foi encontrado nada")

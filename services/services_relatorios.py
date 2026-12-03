@@ -57,7 +57,7 @@ def serviceRelatorioVendasMensal(dados):
     dataInicial = anoInicial + "-" + mesInicial + "-" + "01"
 
     if int(mesInicial) > 11 : 
-        mesFinal = "01"
+        string_mesFinal = "01"
         anoFinal = str(int(anoInicial) + 1)
     else:
         mesFinal = int(mesInicial) + 1

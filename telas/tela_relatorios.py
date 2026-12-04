@@ -135,6 +135,7 @@ def telaRelatorioMensal():
         print("Dados recebidos")
         for dado in dados:
             console.print(dado, style="bold green")
+            print("\n Proximo registro")
 
         print(dados)
     else:

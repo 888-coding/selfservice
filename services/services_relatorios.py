@@ -74,7 +74,11 @@ def serviceRelatorioVendasMensal(dados):
                 cur = con.cursor()
                 # Procedimento para consulta por mes
                 listaDados = []
-                script = "SELECT id, discount, totalValue FROM selling WHERE sellingDate >= ? AND sellingDate < ?"
+                script = "SELECT id, discount, totalValue, sellingDate FROM selling WHERE sellingDate >= ? AND sellingDate < ?"
+                # 0: id
+                # 1: discount
+                # 2: totalValue
+                # 3: sellingDate
                 cur.execute(script, (dataInicial,dataFinal, ) )
                 dados = cur.fetchall()
                 for dado in dados :
@@ -83,12 +87,20 @@ def serviceRelatorioVendasMensal(dados):
                     venda = {"idSelling": dado[0],
                              "discount":dado[1],
                              "totalValue":dado[2],
+                             "sellingDate":dado[3],
                              "detalhe":[]}
 
                     # Dicionario venda > Incluir os detalhes
                     # --------------------------------------
                     idSelling = dado[0] 
                     script = "SELECT id, productId, productCode, productName, productPrice, productQuantity FROM sellingDetails WHERE sellingId = ?"
+                    # 0: id
+                    # 1: productId
+                    # 2: productCode
+                    # 3: productName
+                    # 4: productPrice
+                    # 5: productQuantity
+
                     cur.execute(script, (idSelling,) )
                     produtos = cur.fetchall()
                     for produto in produtos :

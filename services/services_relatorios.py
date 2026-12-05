@@ -74,7 +74,7 @@ def serviceRelatorioVendasMensal(dados):
                 cur = con.cursor()
                 # Procedimento para consulta por mes
                 listaDados = []
-                script = "SELECT id, discount, totalValue, sellingDate FROM selling WHERE sellingDate >= ? AND sellingDate < ?"
+                script = "SELECT id, discount, totalValue, sellingDate FROM selling WHERE sellingDate >= ? AND sellingDate < ? ORDER BY sellingDate ASC"
                 # 0: id
                 # 1: discount
                 # 2: totalValue

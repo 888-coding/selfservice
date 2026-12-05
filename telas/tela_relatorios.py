@@ -33,12 +33,15 @@ def telaRelatorios():
 def telaVendasDiario():
     while True:
         os.system("clear")
+        console = Console()
         print("\nRELATÓRIO DE VENDAS DIÁRIO")
         print("==========================")
         print("1. HOJE")
         print("2. DATA ESPECIFICA")
         print("0. SAIR")
-        opcao = input("> OPÇÃO : ")
+        
+        opcao = console.input("[green]OPÇÃO : [/]")
+        
         # HOJE
         if opcao == "1":
             os.system("clear")

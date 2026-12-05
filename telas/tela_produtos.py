@@ -40,11 +40,11 @@ def telaAlterarProduto():
         console = Console()
         print("ALTERAR PRODUTO")
         print("---------------")
-        print("1. ALTERAR NOME")
-        print("2. ALTERAR PREÇO")
-        print("0. VOLTAR")
+        console.print("[green]1.[/] ALTERAR NOME")
+        console.print("[green]2.[/] ALTERAR PREÇO")
+        console.print("[green]0.[/] VOLTAR")
 
-        opcao = console.input("[green]> Opção : [/]")
+        opcao = console.input("\n> Opção : ")
 
         if opcao == "1":
             tela_alterar_nome_produto()

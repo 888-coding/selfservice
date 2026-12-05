@@ -29,4 +29,4 @@ def telaPrincipal():
         elif input_value == "0":
             break
         else:
-            console.input("[red]Opção invlaida.. Pressione Enter[/]")
+            console.input("[red]Opção invalida.. Pressione Enter[/]")

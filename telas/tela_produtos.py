@@ -32,7 +32,7 @@ def telaProdutos():
         elif opcao == "0":
             break
         else:
-            input("Opção inválida ... Pressione enter para continuar")
+            console.input("[red blink]Opção inválida ... Pressione enter para continuar[/]")
 
 def telaAlterarProduto():
     while True:
@@ -53,45 +53,46 @@ def telaAlterarProduto():
         elif opcao == "0":
             break
         else:
-            input("Digite uma opcao correta!")
+            console.input("[red]Digite uma opcao correta![/]")
 
 
 def tela_cadastrar_produto():
     while True:
         os.system("clear")
+        console = Console()
         print("CADASTRO - PRODUTO")
         print("------------------")
         while True:
             codigo_produto = input("Codigo do produto : ")
             if not codigo_produto:
-                input("Erro.. favor digitar correto")
+                console.input("[red]Erro.. favor digitar correto[/]")
             else:
                 print(f"O codigo digitado é : {codigo_produto} ")
-                input("Digite enter para continuar ...")
+                console.input("[green]Digite enter para continuar ...[/]")
                 break
         while True:
             nome_produto = input("Nome do produto : ")
             if not nome_produto:
-                input("Erro .. favor digitar correto")
+                console.input("[red]Erro .. favor digitar correto[/]")
             else:
                 print(f"O nome digitado é : {nome_produto} ")
-                input("Digite enter para continuar ...")
+                console.input("[green]Digite enter para continuar ...[/]")
                 break
         while True:
             preco_produto = input("Preço do produto : ")
             if not preco_produto:
-                input("Erro.. favor digitar correto")
+                console.input("[red]Erro.. favor digitar correto[/]")
             else:
                 print(f"O preço digitado é : {preco_produto}")
-                input("Digite enter para continuar ...")
+                console.input("[green]Digite enter para continuar ...[/]")
                 break
 
         print(f"CODIGO : {codigo_produto} - NOME: {nome_produto} - PREÇO : {preco_produto}")
-        input("Digite enter para continuar ...")
+        console.input("[green]Digite enter para continuar ...[/]")
         dados = [codigo_produto, nome_produto, preco_produto]
         adicionar_produto(dados)
 
-        print("\nAdicionado com sucesso")
+        console.print("\n[green blink]Adicionado com sucesso[/]")
         time.sleep(3)
         break
 
@@ -136,12 +137,13 @@ def tela_consultar_produtos():
 def tela_alterar_nome_produto():
     while True:
         os.system("clear")
+        console = Console()
         print('Alterar Nome do produto')
         print('-----------------------\n')
-        input_codigo = input('Digite o codigo para procurar : ')
+        input_codigo = console.input('[green]Digite o codigo para procurar : [/]')
 
         # Aqui precisa procurar codigo
-        print(f"Você está procurando o codigo : {input_codigo}")
+        console.print(f"[green]Você está procurando o codigo : {input_codigo}[/]")
         dados, founded = procurar_codigo(input_codigo)
 
         if founded :
@@ -154,9 +156,9 @@ def tela_alterar_nome_produto():
             print(f"Nome: {nome_inicial}\n\n")
 
             while True:
-                nome_alterado = input("Alterar o nome para : ")
+                nome_alterado = console.input("[green]Alterar o nome para : [/]")
                 if nome_alterado == None:
-                    input("Erro.. Pressione enter")
+                    console.input("[red]Erro.. Pressione enter[/]")
                 else:
                     break
 
@@ -165,11 +167,11 @@ def tela_alterar_nome_produto():
 
             # Aqui atualizar o nome no BD
             resultado = alterar_produto_nome(id, nome_alterado)
-            print("Atualizado ! ...")
+            console.print("[green blink]Atualizado ! ...[/]")
             time.sleep(2)
         else:
-            print('Nao foi encontrado valor')
-            input('Digite algo para continuar ...')
+            console.print('[red blink]Nao foi encontrado valor[/]')
+            console.input('[green]Digite algo para continuar ...[/]')
             break
         break
 

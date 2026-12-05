@@ -109,7 +109,8 @@ def telaVenderCadastrar():
 
 def telaVenderConsultar():
     os.system("clear")
-    print("Consultar Pedido")
+    console = Console()
+    console.print("[green]Consultar Pedido[/]")
     print("----------------")
     print("1. Hoje")
     print("2. Por data")
@@ -127,70 +128,72 @@ def telaVenderConsultar():
             # Chamada do funcao
             dados = service_venderConsultaPorData(hoje)
             time.sleep(0.5)
-            print("..consultando")
+            console.print("[green]..consultando[/]")
             time.sleep(0.5)
-            print("..aguarde ")
+            print("[green]..aguarde [/]")
             os.system("clear")
             print("\n\nPedidos de Hoje")
             print("===============")
             if dados:
                 for dado in dados :
-                    print(f"Pedido numero : {dado[0]}")
+                    console.print(f"[green]Pedido numero : [/]{dado[0]}")
                     time.sleep(0.5)
-                    print(f"Desconto :{dado[1]}")
+                    console.print(f"[green]Desconto :{dado[1]}[/]")
                     time.sleep(0.5)
-                    print(f"Valor total : {dado[2]}")
+                    console.print(f"[green]Valor total : {dado[2]}[/]")
                     print("\n")
                     time.sleep(0.5)
             else:
-                print("\n\nNão existe dados hoje !")
+                console.print("\n\n[red]Não existe dados hoje ![/]")
                 time.sleep(1.5)
-            input("> Pressione enter para continuar ...")
+            console.input("[green]> Pressione enter para continuar ...[/]")
             break
         # Parte 2 : Consultar por data escolhida
         elif opcao == "2":
-            print("Você escolheu opção 2 . Consultar por data ")
-            dia = input("Dia: ").zfill(2)
-            mes = input("Mês: ").zfill(2)
-            ano = input("Ano: ")
+            console.print("[green]Consultar por data: [/]")
+            dia = input("> Dia: ").zfill(2)
+            mes = input("> Mês: ").zfill(2)
+            ano = input("> Ano: ")
 
             data_a_procurar = ano + "-" + mes + "-" + dia
 
             # Chamada do funcao
             dados = service_venderConsultaPorData(data_a_procurar)
             time.sleep(0.5)
-            print("..consultando")
+            console.print("[green]..consultando[/]")
             time.sleep(0.5)
-            print("..aguarde ")
+            console.print("[green]..aguarde[/]")
             os.system("clear")
-            print("\n\nPedidos de Hoje")
+            console.print("\n\n [green]Pedidos de Hoje[/]")
             print("===============")
             if dados:
                 for dado in dados :
-                    print(f"Pedido numero : {dado[0]}")
+                    console.print(f"[green]Pedido numero :[/] {dado[0]}")
                     time.sleep(0.5)
-                    print(f"Desconto :{dado[1]}")
+                    console.print(f"[green]Desconto :[/]{dado[1]}")
                     time.sleep(0.5)
-                    print(f"Valor total : {dado[2]}")
+                    console.print(f"[green]Valor total :[/] {dado[2]}")
                     print("\n")
                     time.sleep(0.5)
             else:
-                print("\n\nNão existe dados hoje !")
+                console.print("\n\n[red]Não existe dados hoje ![/]")
                 time.sleep(1.5)
-            input("> Pressione enter para continuar ...")
+            console.input("[green]> Pressione enter para continuar ...[/]")
             break
         # Parte 3 : Consultar por codigo de pedido
         elif opcao == "3":
-            print("Procurar por numero de pedido.")
+            console.print("[green blink]Procurar por numero de pedido.[/]")
             time.sleep(1.0)
             os.system("clear")
             time.sleep(1.0)
-            print("Procurar por Numero de pedido")
+            console.print("[green]Procurar por Numero de pedido[/]")
             print("-----------------------------")
-            numeroPedido = input("Numero do pedido :  ")
+            numeroPedido = input("> Numero do pedido :  ")
 
             # Chamada do funcao
             dado = consultarPorNumeroPedido(numeroPedido)
+
+            # Retorno da funcao
             if dado:
                 time.sleep(0.5)
                 print(f"\nPedido : {dado[0]}")
@@ -209,4 +212,4 @@ def telaVenderConsultar():
         elif opcao == "0":
             break
         else:
-            input("Opcao invalida ! Favor corrigir")
+            console.input("[red]Opcao invalida ! Favor corrigir[/]")

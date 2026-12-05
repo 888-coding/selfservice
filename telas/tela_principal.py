@@ -1,4 +1,4 @@
-# tela principal
+# Tela Principal
 import os
 from telas.tela_produtos import telaProdutos
 from telas.tela_relatorios import telaRelatorios
@@ -10,15 +10,15 @@ from rich.table import Table
 def telaPrincipal():
     while True:
         os.system("clear")
-        print("SISTEMA SELFSERVICE --- VERSÃO PRIMEIRO")
+        console = Console()
+        console.print("[green]SISTEMA SELFSERVICE --- VERSÃO PRIMEIRO[/]")
         print("---------------------------------------")
         print("1. PRODUTOS ")
         print("2. VENDER")
         print("3. RELATORIOS")
         print("0. SAIR")
 
-        console = Console()
-        input_value = console.input("[green]Digite algo : [/]")
+        input_value = console.input("[green]OPÇÃO : [/]")
 
         if input_value == "1":
             telaProdutos()
@@ -29,4 +29,4 @@ def telaPrincipal():
         elif input_value == "0":
             break
         else:
-            input("Opção invlaida.. Pressione Enter")
+            console.input("[red]Opção invlaida.. Pressione Enter[/]")

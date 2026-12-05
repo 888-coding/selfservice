@@ -178,6 +178,7 @@ def tela_alterar_nome_produto():
 def tela_alterar_preco_produto():
     while True:
         os.system("clear")
+        console = Console()
         print("ALTERAR PREÇO DO PRODUTO")
         print("------------------------")
         input_codigo = input("Codigo do produto : (zero para sair)")
@@ -195,13 +196,13 @@ def tela_alterar_preco_produto():
                 preco_novo = input("Digite o valor novo : ")
                 # Alterar o preco do produto aqui
                 alterar_produto_preco(id, preco_novo)
-                print("Atualizado com sucesso ...")
+                console.print("[green]Atualizado com sucesso ...[/]")
                 time.sleep(2)
 
                 break
             # Se não existe aqui
             else:
-                input("Não foi encontrado ... \n")
+                console.input("[red]Não foi encontrado ... [/]\n")
 
 def tela_inativar_produto():
     while True:
@@ -235,7 +236,8 @@ def tela_inativar_produto():
 
 def tela_reativar_produto():
     os.system("clear")
-    print("Reativar produto")
+    console = Console()
+    console.print("[green]Reativar produto[/]")
     print("----------------")
     print("> Lista dos inativos")
     dados = reativar_produto_listarProdutosInativos()
@@ -244,7 +246,7 @@ def tela_reativar_produto():
         for dado in dados :
             print(dado)
     else:
-        print("Não tem produtos inativos")
+        console.print("[red]Não tem produtos inativos[/]")
     
     input("\n\n > Fim da lista")
     opcao = input("Deseja ativar algum produto ? (s/n)").upper()
@@ -265,6 +267,6 @@ def tela_reativar_produto():
         print(f"Codigo : {codigo} - Nome: {nome}")
         reativar_produto_inativar(id)
 
-        print(f"\nReativado o codigo {codigo}")
+        console.print(f"\n[green]Reativado o codigo {codigo}[/]")
         input("\n> Continue ...")
     

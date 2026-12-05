@@ -2,17 +2,20 @@ import os
 import time
 from services.services_produtos import procurar_codigo
 from services.services_vender import service_venderCadastro, service_venderConsultaPorData, consultarPorNumeroPedido
+from rich.console import Console
+
 
 def telaVender():
     while True:
         os.system("clear")
-        print("VENDER")
+        console = Console()
+        console.print("VENDER")
         print("------")
-        print("1. Cadastrar")
-        print("2. Consultar")
-        print("3. Alterar")
-        print("4. Excluir")
-        print("0. Sair")
+        console.print("[green]1.[/] Cadastrar")
+        console.print("[green]2.[/] Consultar")
+        console.print("[green]3.[/] Alterar")
+        console.print("[green]4.[/] Excluir")
+        console.print("[green]0.[/] Sair")
 
         input_opcao = input("Opção : ")
 
@@ -27,32 +30,33 @@ def telaVender():
         elif input_opcao == "0":
             break
         else:
-            input("Escolha opção certa ! Continue com enter...")
+            console.input("[red blink]Escolha opção certa ! Continue com enter...[/]")
 
 def telaVenderCadastrar():
     os.system("clear")
-    print("Vendas - Cadastro")
+    console = Console()
+    console.print("[green]Vendas - Cadastro[/]")
     print("-----------------")
     while True:
         dia = input("Dia : ")
         if dia.isnumeric():
             break
         else:
-            print("Erro na data!")
+            console.print("[red]Erro na data![/]")
             time.sleep(1.5)
     while True:
         mes = input("Mês : ")
         if mes.isnumeric():
             break
         else:
-            print("Erro na data !")
+            console.print("[red]Erro na data ![/]")
             time.sleep(1.5)
     while True:
         ano = input("Ano : ")
         if ano.isnumeric():
             break
         else:
-            print("Erro na data ! ")
+            console.print("[red]Erro na data ! [/]")
             time.sleep(1.5)
 
     input_data = ano + "-" + mes.zfill(2) + "-" + dia.zfill(2)

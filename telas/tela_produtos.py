@@ -9,6 +9,7 @@ from rich.table import Table
 def telaProdutos():
     while True:
         os.system("clear")
+        console = Console()
         print("SISTEMA SELFSERVICE -- PRODUTOS")
         print("-------------------------------")
         print("1. Cadastrar")
@@ -17,7 +18,7 @@ def telaProdutos():
         print("4. Inativar")
         print("5. Reativar")
         print("0. Voltar")
-        opcao = input("> Opção : ")
+        opcao = console.input("[green]> OPÇÃO: [/]")
         if opcao == "1":
             tela_cadastrar_produto()
         elif opcao == "2":
@@ -36,13 +37,14 @@ def telaProdutos():
 def telaAlterarProduto():
     while True:
         os.system("clear")
+        console = Console()
         print("ALTERAR PRODUTO")
         print("---------------")
         print("1. ALTERAR NOME")
         print("2. ALTERAR PREÇO")
         print("0. VOLTAR")
 
-        opcao = input("Opção : ")
+        opcao = console.input("[green]> Opção : [/]")
 
         if opcao == "1":
             tela_alterar_nome_produto()

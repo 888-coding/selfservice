@@ -3,6 +3,9 @@ import os
 from telas.tela_produtos import telaProdutos
 from telas.tela_relatorios import telaRelatorios
 from telas.tela_vender import telaVender
+from rich.console import Console
+from rich.table import Table
+
 
 def telaPrincipal():
     while True:
@@ -14,7 +17,8 @@ def telaPrincipal():
         print("3. RELATORIOS")
         print("0. SAIR")
 
-        input_value = input("Digite algo : ")
+        console = Console()
+        input_value = console.input("[green]Digite algo : [/]")
 
         if input_value == "1":
             telaProdutos()

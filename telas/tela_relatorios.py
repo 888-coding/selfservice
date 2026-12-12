@@ -135,12 +135,36 @@ def telaRelatorioMensal():
     table = Table()
 
     if dados:
-        print("Dados recebidos")
-        for dado in dados:
-            console.print(dado, style="bold green")
-            print("\n Proximo registro")
+        console.print("[green]Dados recebidos[/]")
+        time.sleep(3.0)
+        limpar_tela()
+        # Chamada da função : Imprimir dados relatorio mensal
+        imprimirTelaRelatorioMensal(dados)
 
-        print(dados)
     else:
         print("Não foi encontrado nada")
-    input("Digite algo para continuar ..")
+
+def imprimirTelaRelatorioMensal(dados):
+    dados = dados
+    
+    # O que no 'dados':
+    # 0. idSelling
+    # 1. discount
+    # 2. totalValue
+    # 3. sellingDate
+    # 4. detalhe
+    #       - 0. id
+    #       - 1. productId
+    #       - 2. productCode
+    #       - 3. productName
+    #       - 4. productPrice
+    #       - 5. productQuantity
+
+    console = Console() 
+    for dado in dados :
+        print("ola mundo")
+        console.print(f"[green]Data:[/] {dado['sellingDate']}")
+        console.print(f"[green]Numero:[/] {dado['idSelling']}")
+        console.print(f"[green]Desconto de:[/] {dado['discount']}")
+        console.print(f"[green]Valor final:[/] {dado['totalValue']/100:.2f}")
+    input("Digite para continuar ... ")

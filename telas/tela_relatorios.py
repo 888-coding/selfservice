@@ -162,9 +162,15 @@ def imprimirTelaRelatorioMensal(dados):
 
     console = Console() 
     for dado in dados :
-        print("ola mundo")
         console.print(f"[green]Data:[/] {dado['sellingDate']}")
         console.print(f"[green]Numero:[/] {dado['idSelling']}")
         console.print(f"[green]Desconto de:[/] {dado['discount']}")
         console.print(f"[green]Valor final:[/] {dado['totalValue']/100:.2f}")
+
+        detalhes = dado['detalhe']
+
+        for detalhe in detalhes:
+            console.print(f"[green]- Produto :[/]{detalhe['productCode']} - {detalhe['productName']} X [green]{detalhe['productQuantity']}[/] ({detalhe['productPrice']/100:.2f})")
+
+        print("\n")
     input("Digite para continuar ... ")

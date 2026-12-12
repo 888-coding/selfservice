@@ -4,7 +4,6 @@ from telas.tela_produtos import telaProdutos
 from telas.tela_relatorios import telaRelatorios
 from telas.tela_vender import telaVender
 from rich.console import Console
-from rich.table import Table
 
 
 def telaPrincipal():

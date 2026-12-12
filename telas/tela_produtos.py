@@ -1,14 +1,14 @@
-import os
 import time
 from services.services_produtos import alterar_produto_nome, procurar_todos_produtos, alterar_produto_preco, inativar_produto, reativar_produto_listarProdutosInativos, reativar_produto_inativar
 from services.services_produtos import adicionar_produto
 from services.services_produtos import procurar_codigo
 from rich.console import Console
 from rich.table import Table
+from utils import limpar_tela
 
 def telaProdutos():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print("SISTEMA SELFSERVICE -- PRODUTOS")
         print("-------------------------------")
@@ -36,7 +36,7 @@ def telaProdutos():
 
 def telaAlterarProduto():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print("ALTERAR PRODUTO")
         print("---------------")
@@ -58,7 +58,7 @@ def telaAlterarProduto():
 
 def tela_cadastrar_produto():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print("CADASTRO - PRODUTO")
         print("------------------")
@@ -100,7 +100,7 @@ def tela_cadastrar_produto():
 
 def tela_consultar_produtos():
         while True:
-            os.system("clear")
+            limpar_tela()
             print("Consulta de produtos")
             print("--------------------")
             dados = procurar_todos_produtos()
@@ -136,14 +136,14 @@ def tela_consultar_produtos():
 
 def tela_alterar_nome_produto():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print('Alterar Nome do produto')
         print('-----------------------\n')
         input_codigo = console.input('[green]Digite o codigo para procurar : [/]')
 
         # Aqui precisa procurar codigo
-        console.print(f"[green]Você está procurando o codigo : {input_codigo}[/]")
+        console.print(f"[green]Você está procurando o codigo :[/] {input_codigo}")
         dados, founded = procurar_codigo(input_codigo)
 
         if founded :
@@ -162,22 +162,22 @@ def tela_alterar_nome_produto():
                 else:
                     break
 
-            print(f"Nome antigo : {nome_inicial} ")
-            print(f"Nome alterado : {nome_alterado} ")
+            console.print(f"[green]Nome antigo :[/] {nome_inicial} ")
+            console.print(f"[green]Nome alterado :[/] {nome_alterado} ")
 
             # Aqui atualizar o nome no BD
             resultado = alterar_produto_nome(id, nome_alterado)
-            console.print("[green blink]Atualizado ! ...[/]")
+            console.print("[green]Atualizado ! ...[/]")
             time.sleep(2)
         else:
-            console.print('[red blink]Nao foi encontrado valor[/]')
+            console.print('[red]Nao foi encontrado valor[/]')
             console.input('[green]Digite algo para continuar ...[/]')
             break
         break
 
 def tela_alterar_preco_produto():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print("ALTERAR PREÇO DO PRODUTO")
         print("------------------------")
@@ -206,7 +206,7 @@ def tela_alterar_preco_produto():
 
 def tela_inativar_produto():
     while True:
-        os.system("clear")
+        limpar_tela()
         print("INATIVAR PRODUTO")
         print("----------------")
         input_codigo = input("Digite o codigo para inativar (zero para sair) :  ")
@@ -219,7 +219,7 @@ def tela_inativar_produto():
             if founded :
                 # Aqui Achou o produto
                 id = dados[0]
-                os.system("clear")
+                limpar_tela()
                 print(f"Codigo do produto : {input_codigo}")
                 print("--------------------------------")
                 input("Codigo achado ! ")
@@ -235,7 +235,7 @@ def tela_inativar_produto():
                 time.sleep(3)
 
 def tela_reativar_produto():
-    os.system("clear")
+    limpar_tela()
     console = Console()
     console.print("[green]Reativar produto[/]")
     print("----------------")

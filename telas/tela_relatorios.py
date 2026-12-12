@@ -24,7 +24,7 @@ def telaRelatorios():
         elif opcao == "2":
             telaRelatorioMensal()
         elif opcao == "3":
-            pass
+            telaRelatorioPorProduto()
         elif opcao == "0":
             break
         else:
@@ -174,3 +174,11 @@ def imprimirTelaRelatorioMensal(dados):
 
         print("\n")
     input("Digite para continuar ... ")
+
+def telaRelatorioPorProduto():
+    limpar_tela()
+    console = Console()
+    console.print("[green]Relatorio de vendas por produto[/]")
+
+    console.print("[red]Projeto futuro ...[/]")
+    input("continue...")

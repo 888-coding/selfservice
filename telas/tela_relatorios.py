@@ -180,5 +180,17 @@ def telaRelatorioPorProduto():
     console = Console()
     console.print("[green]Relatorio de vendas por produto[/]")
 
-    console.print("[red]Projeto futuro ...[/]")
+    codigo_produto = input("Codigo produto : ")
+    console.print("Periodo inicial :")
+    dia_inicial = input("Dia: ").zfill(2)
+    mes_inicial = input("Mês: ").zfill(2)
+    ano_inicial = input("Ano: ")
+    data_inicial = ano_inicial + "-" + mes_inicial + "-" + dia_inicial
+    console.print(f"[green]Data Inicial :[/] {data_inicial}")
+    console.print("Periodo final :")
+    dia_final = input("Dia: ").zfill(2)
+    mes_final = input("Mês: ").zfill(2)
+    ano_final = input("Ano: ")
+    data_final = ano_final + "-" + mes_final + "-" + dia_final
+    console.print(f"[green]Data Final : [/]{data_final}")
     input("continue...")

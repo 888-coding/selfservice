@@ -3,11 +3,11 @@ import time
 from services.services_produtos import procurar_codigo
 from services.services_vender import service_venderCadastro, service_venderConsultaPorData, consultarPorNumeroPedido
 from rich.console import Console
-
+from utils import limpar_tela
 
 def telaVender():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         console.print("VENDER")
         print("------")
@@ -33,7 +33,7 @@ def telaVender():
             console.input("[red blink]Escolha opção certa ! Continue com enter...[/]")
 
 def telaVenderCadastrar():
-    os.system("clear")
+    limpar_tela()
     console = Console()
     console.print("[green]Vendas - Cadastro[/]")
     print("-----------------")
@@ -60,7 +60,7 @@ def telaVenderCadastrar():
             time.sleep(1.5)
 
     input_data = ano + "-" + mes.zfill(2) + "-" + dia.zfill(2)
-    os.system("clear")
+    limpar_tela()
     print("**Pedido \n--------\n\n")
     print(f"\nData Preenchida : {input_data}\n\n")
     lista_produtos = []
@@ -108,9 +108,9 @@ def telaVenderCadastrar():
         input(f"\n\nPedido {id_selling} cadastrado. Continue ...")
 
 def telaVenderConsultar():
-    os.system("clear")
+    limpar_tela()
     console = Console()
-    console.print("[green]Consultar Pedido[/]")
+    print("Consultar Pedido")
     print("----------------")
     print("1. Hoje")
     print("2. Por data")
@@ -128,86 +128,87 @@ def telaVenderConsultar():
             # Chamada do funcao
             dados = service_venderConsultaPorData(hoje)
             time.sleep(0.5)
-            console.print("[green]..consultando[/]")
+            print("..consultando")
             time.sleep(0.5)
-            print("[green]..aguarde [/]")
-            os.system("clear")
+            print("..aguarde ")
+            limpar_tela()
             print("\n\nPedidos de Hoje")
             print("===============")
             if dados:
                 for dado in dados :
-                    console.print(f"[green]Pedido numero : [/]{dado[0]}")
+                    print(f"Pedido numero : {dado[0]}")
                     time.sleep(0.5)
-                    console.print(f"[green]Desconto :{dado[1]}[/]")
+                    print(f"Desconto :{dado[1]}")
                     time.sleep(0.5)
-                    console.print(f"[green]Valor total : {dado[2]}[/]")
+                    print(f"Valor total : {dado[2]}")
                     print("\n")
                     time.sleep(0.5)
             else:
-                console.print("\n\n[red]Não existe dados hoje ![/]")
+                console.print("\n\nNão existe dados hoje !")
                 time.sleep(1.5)
-            console.input("[green]> Pressione enter para continuar ...[/]")
+            input("> Pressione enter para continuar ...")
             break
         # Parte 2 : Consultar por data escolhida
         elif opcao == "2":
-            console.print("[green]Consultar por data: [/]")
-            dia = input("> Dia: ").zfill(2)
-            mes = input("> Mês: ").zfill(2)
-            ano = input("> Ano: ")
+            print("Você escolheu opção 2 . Consultar por data ")
+            dia = input("Dia: ").zfill(2)
+            mes = input("Mês: ").zfill(2)
+            ano = input("Ano: ")
 
             data_a_procurar = ano + "-" + mes + "-" + dia
 
-            # Chamada do funcao
+            # Chamada da funcao
             dados = service_venderConsultaPorData(data_a_procurar)
             time.sleep(0.5)
             console.print("[green]..consultando[/]")
             time.sleep(0.5)
-            console.print("[green]..aguarde[/]")
-            os.system("clear")
-            console.print("\n\n [green]Pedidos de Hoje[/]")
+            console.print("[green]..aguarde [/]")
+            limpar_tela()
+            print("\n\nPedidos de Hoje")
             print("===============")
+
+            # Retorno da funcao
             if dados:
                 for dado in dados :
-                    console.print(f"[green]Pedido numero :[/] {dado[0]}")
+                    print(f"Pedido numero : {dado[0]}")
                     time.sleep(0.5)
-                    console.print(f"[green]Desconto :[/]{dado[1]}")
+                    print(f"Desconto :{dado[1]}")
                     time.sleep(0.5)
-                    console.print(f"[green]Valor total :[/] {dado[2]}")
+                    print(f"Valor total : {dado[2]}")
                     print("\n")
                     time.sleep(0.5)
             else:
-                console.print("\n\n[red]Não existe dados hoje ![/]")
+                print("\n\nNão existe dados hoje !")
                 time.sleep(1.5)
-            console.input("[green]> Pressione enter para continuar ...[/]")
+            input("> Pressione enter para continuar ...")
             break
         # Parte 3 : Consultar por codigo de pedido
         elif opcao == "3":
-            console.print("[green blink]Procurar por numero de pedido.[/]")
+            console.print("[green]Procurar por numero de pedido.[/]")
             time.sleep(1.0)
-            os.system("clear")
-            time.sleep(1.0)
+            limpar_tela()
             console.print("[green]Procurar por Numero de pedido[/]")
             print("-----------------------------")
-            numeroPedido = input("> Numero do pedido :  ")
+            numeroPedido = input("Numero do pedido :  ")
 
-            # Chamada do funcao
+            # Chamada da funcao
             dado = consultarPorNumeroPedido(numeroPedido)
 
             # Retorno da funcao
             if dado:
                 time.sleep(0.5)
-                print(f"\nPedido : {dado[0]}")
+                console.print(f"\n[green]Pedido : [/]{dado[0]}")
                 time.sleep(0.7)
-                print(f"Data : {dado[3]}")
+                console.print(f"[green]Data : [/]{dado[3]}")
                 time.sleep(0.7)
-                print(f"Valor total : {dado[2]}")
+                console.print(f"[green]Valor total : [/]{dado[2]}")
                 time.sleep(0.7)
-                input("\n\nDigite enter para continuar ...")
+                console.input("\n\n[green]Digite enter para continuar ...[/]")
             else:
                 time.sleep(1.5)
-                print("Não encontrado !")
+                console.print("[red]Não encontrado ![/]")
                 time.sleep(1.0)
-                input("Digite enter para continuar ...")
+                console.input("[green]Digite enter para continuar ...[/]")
             break
         elif opcao == "0":
             break

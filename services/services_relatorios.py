@@ -108,7 +108,7 @@ def serviceRelatorioVendasMensal(dados):
                             "productId": produto[1],
                             "productCode" : produto[2],
                             "productName" : produto[3],
-                            "productPrize": produto[4],
+                            "productPrice": produto[4],
                             "productQuantity": produto[5]
                         })
                     # Incluindo dicionario para lista (cada venda)

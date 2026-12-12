@@ -129,7 +129,7 @@ def telaRelatorioMensal():
     listaDados = []
     listaDados.append(mes)
     listaDados.append(ano)
-    # Chamar funcção de procurar dados
+    # Chamar função de procurar dados
     dados = serviceRelatorioVendasMensal(listaDados)
     console = Console()
     table = Table()

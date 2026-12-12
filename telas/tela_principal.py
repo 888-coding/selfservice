@@ -1,14 +1,14 @@
 # Tela Principal
-import os
 from telas.tela_produtos import telaProdutos
 from telas.tela_relatorios import telaRelatorios
 from telas.tela_vender import telaVender
 from rich.console import Console
+from utils import limpar_tela
 
 
 def telaPrincipal():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         console.print("[green]SISTEMA SELFSERVICE --- VERSÃO PRIMEIRO[/]")
         print("---------------------------------------")

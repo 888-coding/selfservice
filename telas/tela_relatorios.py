@@ -1,15 +1,16 @@
-import os, time
+import time
 from datetime import date
 from services.services_relatorios import serviceRelatorioVendasDiario
 from services.services_relatorios import serviceRelatorioVendasMensal
 from rich import print as rprint
 from rich.console import Console
 from rich.table import Table
+from utils import limpar_tela
 
 
 def telaRelatorios():
     while True:
-        os.system("clear")
+        limpar_tela()
         print("RELATORIOS")
         print("==========")
         print("1. VENDAS DIÁRIO")
@@ -32,7 +33,7 @@ def telaRelatorios():
 
 def telaVendasDiario():
     while True:
-        os.system("clear")
+        limpar_tela()
         console = Console()
         print("\nRELATÓRIO DE VENDAS DIÁRIO")
         print("==========================")
@@ -44,7 +45,7 @@ def telaVendasDiario():
         
         # HOJE
         if opcao == "1":
-            os.system("clear")
+            limpar_tela()
             print("RELATORIO DE VENDAS DIÁRIO")
             print("==========================")
             print("DATA DE HOJE : ")
@@ -59,7 +60,7 @@ def telaVendasDiario():
             imprimirVendasDiario(dados)
         # DATA ESPECIFICA
         elif opcao == "2":
-            os.system("clear")
+            limpar_tela()
             print("RELATORIO DE VENDAS DIÁRIO")
             print("==========================")
             print("DATA ESPECÍFICA")
@@ -83,8 +84,7 @@ def telaVendasDiario():
 # Imprimir Relatorio Diario 
 def imprimirVendasDiario(dados):
     dados = dados 
-    os.system("clear")
- 
+    limpar_tela()
     # Calculo do valor total do dia
     valor_total = 0  
     for dado in dados:
@@ -120,7 +120,7 @@ def imprimirVendasDiario(dados):
     input("Continuar ... ")
 
 def telaRelatorioMensal():
-    os.system("clear")
+    limpar_tela()
     print("Relatorio Mensal")
     print("----------------")
     mes = input("Digite o mes : ").zfill(2)
